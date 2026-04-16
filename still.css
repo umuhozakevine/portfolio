@@ -1,0 +1,183 @@
+@import url('https://googleapis.com');
+
+:root {
+    --header-height: 4.5rem;
+    --first-color: hsl(258, 66%, 75%);
+    --first-color-light: hsla(258, 66%, 75%, 0.5);
+    --title-color: #ffffff;
+    --text-color: #a1a1aa;
+    --body-color: #020202;
+    --container-color: #121212;
+    --body-font: 'Poppins', sans-serif;
+    --title-font: 'Montserrat', sans-serif;
+}
+
+* { box-sizing: border-box; padding: 0; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background-color: var(--body-color); color: var(--text-color); font-family: var(--body-font); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+
+/*==================== CURSOR ====================*/
+.cursor {
+    position: fixed; width: 40px; height: 40px;
+    background-color: var(--first-color-light);
+    border-radius: 50%; box-shadow: 0 0 30px var(--first-color);
+    mix-blend-mode: difference; pointer-events: none; z-index: 9999;
+}
+
+/*==================== HEADER ====================*/
+.header { position: fixed; width: 100%; top: 0; z-index: 100; transition: .4s; }
+.nav { height: var(--header-height); display: flex; justify-content: space-between; align-items: center; padding: 0 4rem; }
+.nav__logo { font-family: var(--title-font); font-weight: 800; color: #fff; font-size: 1.3rem; }
+.nav__list { display: flex; column-gap: 3rem; }
+
+/*==================== HOME (THE ANID LOOK) ====================*/
+.home { height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.home__container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr; /* Name | Image | Text */
+    align-items: center; width: 100%; max-width: 1400px; margin: 0 auto;
+    padding-inline: 4rem;
+}
+
+/* Left Content */
+.home__left { display: flex; flex-direction: column; justify-content: space-between; height: 300px; }
+.home__social { display: flex; flex-direction: column; row-gap: 1.5rem; font-size: 1.3rem; }
+.home__resume {
+    padding: .8rem 2rem; border: 1px solid var(--text-color); border-radius: 2rem;
+    font-weight: 600; letter-spacing: 2px; font-size: .8rem;
+}
+
+/* Center Image (Large + Glow) */
+.home__img-wrapper { position: relative; display: flex; justify-content: center; align-self: flex-end; }
+.home__img {
+    width: 550px; z-index: 5;
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+.home__glow {
+    position: absolute; width: 400px; height: 400px; bottom: 20%;
+    background: radial-gradient(circle, var(--first-color) 0%, transparent 70%);
+    opacity: 0.3; filter: blur(70px);
+}
+
+/* Right Content */
+.home__right { display: flex; flex-direction: column; justify-content: space-between; height: 350px; text-align: right; }
+.home__name { font-size: 5rem; font-family: var(--title-font); font-weight: 800; line-height: .9; color: #fff; }
+.home__creative { font-size: 1.25rem; color: var(--first-color); font-weight: 600; }
+.home__subscribe span { display: block; font-size: 2rem; font-weight: 800; color: #fff; text-transform: uppercase; }
+
+/*==================== PROJECTS ====================*/
+.projects__container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+.projects__card { background: var(--container-color); padding: 1.5rem; border-radius: 1.5rem; transition: .4s; }
+.projects__card:hover { transform: translateY(-10px); }
+.projects__img { width: 100%; height: 170px; object-fit: cover; border-radius: 1rem; margin-bottom: 1rem; }
+
+/*==================== MOBILE FIX ====================*/
+@media screen and (max-width: 1024px) {
+    .home__container { grid-template-columns: 1fr; text-align: center; height: auto; padding-top: 8rem; }
+    .home__left, .home__right { height: auto; align-items: center; text-align: center; row-gap: 2rem; }
+    .home__img { width: 300px; } .home__name { font-size: 3rem; }
+}
+@media screen and (max-width: 1023px) {
+    .nav__menu {
+        position: fixed;
+        bottom: -100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--container-color);
+        padding: 4rem 0;
+        transition: .4s;
+        border-radius: 2rem 2rem 0 0;
+    }
+}
+
+.show-menu {
+    bottom: 0 !important;
+}
+
+/*==================== CONTACT SECTION ====================*/
+.contact__container {
+    row-gap: 3rem;
+    padding-bottom: 3rem;
+}
+
+.contact__content {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.contact__box {
+    background-color: var(--container-color);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    text-align: center;
+    transition: .4s;
+}
+
+.contact__box:hover {
+    background-color: var(--body-color);
+    border: 1px solid var(--first-color);
+}
+
+.contact__label {
+    font-size: var(--small-font-size);
+    color: var(--first-color);
+    margin-bottom: .5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact__box span, 
+.contact__box a {
+    display: block;
+    color: var(--title-color);
+    font-weight: 500;
+    margin-top: .5rem;
+}
+
+/*==================== BUTTONS ====================*/
+.button {
+    display: inline-block;
+    background-color: var(--first-color);
+    color: var(--body-color);
+    padding: 1rem 2rem;
+    border-radius: .5rem;
+    font-weight: 600;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    box-shadow: 0 8px 24px hsla(258, 66%, 75%, .3);
+}
+
+/*==================== FOOTER ====================*/
+.footer {
+    padding-block: 3rem;
+    border-top: 1px solid var(--container-color);
+    text-align: center;
+}
+
+.footer p {
+    font-size: .8rem;
+    color: var(--text-color);
+}
+
+/*==================== UTILS ====================*/
+.active-link {
+    color: var(--first-color) !important;
+}
+
+.section__title {
+    font-family: var(--title-font);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    color: var(--title-color);
+}
+
+.section__title span {
+    color: var(--first-color);
+}

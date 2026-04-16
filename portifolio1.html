@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevine | Creative Developer</title>
+    <!-- Icons & Fonts -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="still.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">Kevine</a>
+            <div class="nav__menu">
+                <ul class="nav__list">
+                    <li><a href="#home" class="nav__link active-link">About</a></li>
+                    <li><a href="#projects" class="nav__link">Projects</a></li>
+                    <li><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- HOME SECTION -->
+        <section class="home section" id="home">
+            <div class="home__container">
+                <!-- Left: Social & Resume -->
+                <div class="home__left">
+                    <div class="home__social">
+                        <a href="#"><i class="ri-linkedin-box-line"></i></a>
+                        <a href="#"><i class="ri-github-line"></i></a>
+                        <a href="#"><i class="ri-instagram-line"></i></a>
+                    </div>
+                    <a href="#" class="home__resume">RESUME <i class="ri-file-text-line"></i></a>
+                </div>
+
+                <!-- Center: Profile Image -->
+                <div class="home__img-wrapper">
+                    <div class="home__glow"></div>
+                    <img src="kevine.png" alt="Kevine" class="home__img">
+                </div>
+
+                <!--  Name& Description -->
+                <div class="home__right">
+                    <div class="home__data">
+                        <span class="home__creative">Creative Developer <br> & Designer</span>
+                        <h1 class="home__name">Kevine <br> Umuhoza</h1>
+                    </div>
+                    <div class="home__subscribe"><span>subscribe</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="projects section" id="projects">
+            <h2 class="section__title">Selected <span>Projects</span></h2>
+            <div class="projects__container container">
+                <article class="projects__card">
+                    <img src="project1.jpg.jpg" alt="" class="projects__img">
+                    <h3 class="projects__title">Fast Food App</h3>
+                    <span class="projects__subtitle">Web Design</span>
+                </article>
+                <article class="projects__card">
+                    <img src="project2.jpg" alt="" class="projects__img">
+                    <h3 class="projects__title">Branding Concept</h3>
+                    <span class="projects__subtitle">UI/UX</span>
+                </article>
+                <article class="projects__card">
+                    <img src="project3.jpg" alt="" class="projects__img">
+                    <h3 class="projects__title">SEO Dashboard</h3>
+                    <span class="projects__subtitle">Development</span>
+                </article>
+            </div>
+        </section>
+       <section class="contact section" id="contact">
+    <h2 class="section__title">Contact Me <span>By</span></h2>
+
+    <div class="contact__container container grid">
+        <div class="contact__content grid">
+            <!-- Email Card -->
+            <div class="contact__box">
+                <i class="ri-mail-line contact__icon"></i>
+                <h3 class="contact__label">Email</h3>
+                <span class="contact__info">umuhozakevine146@gmail.com</span>
+                <button id="copy-btn" class="button contact__button">Copy email</button>
+            </div>
+
+            <!-- Social Media Card -->
+            <div class="contact__box">
+                <i class="ri-share-line contact__icon"></i>
+                <h3 class="contact__label">Social Media</h3>
+                <div class="contact__socials">
+                    <a href="#" class="contact__social-link">Instagram ↗</a>
+                    <a href="#" class="contact__social-link">LinkedIn ↗</a>
+                    <a href="#" class="contact__social-link">GitHub ↗</a>
+                </div>
+            </div>
+            <div class="contact__box">
+                <i class="ri-messenger-line contact__icon"></i>
+                <h3 class="contact__label">Write for me</h3>
+                <a href="https://wa.me" class="contact__info">WhatsApp ↗</a>
+                <a href="tel:0784774226" class="contact__info">Call Me: 0784774226 ↗</a>
+            </div>
+        </div>
+        
+        <div class="contact__resume-footer">
+            <a href="assets/pdf/Kevine-cv.pdf" download class="home__resume">
+                DOWNLOAD CV <i class="ri-file-list-2-line"></i>
+            </a>
+        </div>
+    </div>
+</section> 
+    </main>
+
+    <script src="https://unpkg.com"></script>
+    <script src="hard.js"></script>
+</body>
+</html>
